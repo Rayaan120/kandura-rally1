@@ -1,0 +1,284 @@
+.experience-section {
+    background: var(--color-black);
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 200px;
+    /* Space for angular overlapping */
+}
+
+/* Background Racing Line SVG styling tying into section */
+.experience-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at right 30%, rgba(255, 221, 0, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.section-pre-title {
+    font-family: 'JetBrains Mono', var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    color: var(--color-yellow);
+    margin-bottom: 12px;
+}
+
+/* Accordion / Horizontal Scroll style Layout */
+.experience-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 40px 0;
+}
+
+@media (min-width: 1024px) {
+    .experience-showcase {
+        flex-direction: row;
+        height: 600px;
+        gap: 16px;
+    }
+}
+
+.experience-card {
+    position: relative;
+    height: 450px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    flex: 1;
+    /* For flex row layout */
+    transform: skewX(-2deg);
+}
+
+@media (min-width: 1024px) {
+    .experience-card {
+        height: 100%;
+        transform: skewX(-5deg);
+    }
+
+    .experience-card:hover {
+        flex: 2.5;
+        /* Expand aggressively on hover */
+        transform: skewX(0deg) translateY(-10px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), -10px 0 30px rgba(255, 221, 0, 0.1);
+        border-color: rgba(255, 221, 0, 0.4);
+        z-index: 10;
+    }
+}
+
+.exp-card-bg {
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    /* Offset skewing */
+    background-size: cover;
+    background-position: center;
+    transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1), filter 1s;
+    filter: grayscale(80%) brightness(0.4);
+    transform: skewX(5deg);
+    /* Counter skew */
+}
+
+@media (min-width: 1024px) {
+    .experience-card:hover .exp-card-bg {
+        transform: skewX(0deg) scale(1.05);
+        filter: grayscale(0%) brightness(0.8);
+    }
+}
+
+.exp-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.4) 40%, transparent 100%);
+    transition: background 0.8s;
+}
+
+/* Kinetic Hover Typography */
+.kinetic-track {
+    position: absolute;
+    top: 30%;
+    left: 0;
+    width: 200%;
+    transform: translateY(-50%) rotate(-10deg);
+    display: flex;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    z-index: 1;
+}
+
+.kinetic-text {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+    text-transform: uppercase;
+    padding: 0 20px;
+}
+
+@media (min-width: 1024px) {
+    .experience-card:hover .kinetic-track {
+        opacity: 1;
+        animation: moveKinetic 10s linear infinite;
+    }
+}
+
+@keyframes moveKinetic {
+    from {
+        transform: translateY(-50%) rotate(-10deg) translateX(0);
+    }
+
+    to {
+        transform: translateY(-50%) rotate(-10deg) translateX(-50%);
+    }
+}
+
+/* Content layout */
+.exp-card-content {
+    position: absolute;
+    inset: 0;
+    padding: 30px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: skewX(2deg);
+    /* Counter skew for text */
+}
+
+@media (min-width: 1024px) {
+    .experience-card:hover .exp-card-content {
+        transform: skewX(0deg);
+    }
+}
+
+.exp-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.exp-icon-wrapper {
+    opacity: 0.6;
+    transition: all 0.5s;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.exp-corner-button {
+    width: 40px;
+    height: 40px;
+    background: var(--color-yellow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.5) translate(20px, -20px);
+    transition: all 0.5s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+    box-shadow: 0 0 15px var(--color-yellow);
+}
+
+@media (min-width: 1024px) {
+    .experience-card:hover .exp-icon-wrapper {
+        opacity: 1;
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(255, 221, 0, 0.2);
+        border-color: rgba(255, 221, 0, 0.3);
+    }
+
+    .experience-card:hover .exp-corner-button {
+        opacity: 1;
+        transform: scale(1) translate(0, 0);
+    }
+}
+
+.exp-info-block {
+    margin-top: auto;
+}
+
+.exp-number {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-yellow);
+    opacity: 0.5;
+    display: block;
+    margin-bottom: 8px;
+    transition: opacity 0.5s;
+}
+
+.exp-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+    color: var(--color-white);
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.exp-subtitle {
+    font-size: 1rem;
+    color: var(--color-light-gray);
+    line-height: 1.5;
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@media (min-width: 1024px) {
+    .experience-card:hover .exp-number {
+        opacity: 1;
+        text-shadow: 0 0 10px var(--color-yellow-glow);
+    }
+
+    .experience-card:hover .exp-subtitle {
+        height: 60px;
+        opacity: 1;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 1023px) {
+
+    /* Ensure content is visible on mobile where hover expanding doesn't work well */
+    .exp-subtitle {
+        height: auto;
+        opacity: 1;
+        margin-top: 10px;
+    }
+
+    .exp-card-bg {
+        filter: grayscale(40%) brightness(0.6);
+    }
+}
+
+.exp-card-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: var(--color-yellow);
+    transition: width 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 0 10px var(--color-yellow);
+}
+
+@media (min-width: 1024px) {
+    .experience-card:hover .exp-card-line {
+        width: 100%;
+    }
+}

@@ -1,0 +1,86 @@
+body {
+    cursor: none;
+    /* Hide default cursor */
+}
+
+a,
+button,
+[role="button"],
+input,
+select,
+textarea {
+    cursor: none;
+    /* Make sure Interactive elements don't show default either */
+}
+
+.custom-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-yellow);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+    box-shadow: 0 0 10px var(--color-yellow);
+}
+
+.custom-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--color-yellow);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, transform 0.1s ease-out;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
+}
+
+.custom-cursor-dot.hovering {
+    background-color: transparent;
+}
+
+.custom-cursor-ring.hovering {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(250, 204, 21, 0.1);
+}
+
+.cursor-trail-svg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9997;
+}
+
+/* Fallback for touch devices */
+@media (hover: none) and (pointer: coarse) {
+    body {
+        cursor: auto;
+    }
+
+    a,
+    button,
+    [role="button"],
+    input,
+    select,
+    textarea {
+        cursor: pointer;
+    }
+
+    .custom-cursor-dot,
+    .custom-cursor-ring,
+    .cursor-trail-svg {
+        display: none;
+    }
+}

@@ -1,0 +1,127 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 0;
+    /* Increased from 20px */
+    z-index: 9999;
+    transition: all 0.4s ease;
+    background: transparent;
+}
+
+.navbar.scrolled {
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 5%;
+    /* Changed from 40px for better responsiveness */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-img {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+.navbar.scrolled .logo-img {
+    height: 40px;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 48px;
+    /* Increased from 32px for better spacing */
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--color-white);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    padding: 8px 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--color-yellow);
+    transition: width 0.3s ease;
+    box-shadow: 0 0 8px var(--color-yellow-glow);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.mobile-menu-btn {
+    display: none;
+    cursor: pointer;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .desktop-only {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .navbar-container {
+        padding: 0 24px;
+    }
+
+    .mobile-menu {
+        display: flex;
+        flex-direction: column;
+        background: rgba(15, 15, 15, 0.95);
+        backdrop-filter: blur(15px);
+        padding: 24px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        border-bottom: 1px solid var(--glass-border);
+    }
+
+    .mobile-nav-link {
+        padding: 16px 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .w-full {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .mt-4 {
+        margin-top: 24px;
+    }
+}
